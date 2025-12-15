@@ -1,0 +1,124 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Skill Bars</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 200vh; /* added height to allow scrolling */
+    background: #f4f6f8;
+    padding: 40px;
+}
+
+/* SKILLS SECTION */
+.skills {
+    max-width: 600px;
+    margin: 120px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.skills h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* SKILL ITEM */
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill-name {
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* BAR */
+.skill-bar {
+    background: #ddd;
+    height: 18px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* PROGRESS */
+.skill-progress {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    transition: width 2s ease-in-out;
+}
+
+/* COLORS */
+.html { background: #e44d26; }
+.css  { background: #264de4; }
+.js   { background: #f7df1e; }
+
+/* KEYFRAMES (for reference & learning) */
+@keyframes fill {
+    from { width: 0; }
+    to   { width: var(--target-width); }
+}
+</style>
+</head>
+
+<body>
+
+<section class="skills" id="skills">
+    <h2>My Skills</h2>
+
+    <div class="skill">
+        <div class="skill-name">HTML</div>
+        <div class="skill-bar">
+            <div class="skill-progress html" data-width="90%"></div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-name">CSS</div>
+        <div class="skill-bar">
+            <div class="skill-progress css" data-width="80%"></div>
+        </div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-bar">
+            <div class="skill-progress js" data-width="70%"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+const skillsSection = document.getElementById("skills");
+const progressBars = document.querySelectorAll(".skill-progress");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            progressBars.forEach(bar => {
+                bar.style.width = bar.dataset.width;
+            });
+        }
+    });
+}, {
+    threshold: 0.5
+});
+
+observer.observe(skillsSection);
+</script>
+
+</body>
+</html>

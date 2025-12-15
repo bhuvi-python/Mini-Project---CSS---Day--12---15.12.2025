@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Project 8 - Shimmer Skeleton Loader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* -------- GLOBAL -------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f2f2f2;
+}
+
+/* -------- CARD GRID -------- */
+.card-container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:30px;
+    width:90%;
+    max-width:1000px;
+}
+
+/* -------- SHIMMER CARD -------- */
+.shimmer-card{
+    background:#e0e0e0;
+    border-radius:12px;
+    padding:20px;
+    overflow:hidden;
+}
+
+/* Shimmer common style */
+.shimmer{
+    position:relative;
+    background: linear-gradient(
+        90deg,
+        #e0e0e0 25%,
+        #f5f5f5 37%,
+        #e0e0e0 63%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius:8px;
+}
+
+/* -------- CARD PARTS -------- */
+.shimmer-img{
+    height:150px;
+    margin-bottom:15px;
+}
+
+.shimmer-title{
+    height:18px;
+    width:70%;
+    margin-bottom:12px;
+}
+
+.shimmer-text{
+    height:14px;
+    margin-bottom:10px;
+}
+
+.shimmer-text.short{
+    width:60%;
+}
+
+/* -------- SHIMMER ANIMATION -------- */
+@keyframes shimmer{
+    0%{
+        background-position: -400px 0;
+    }
+    100%{
+        background-position: 400px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card-container">
+
+    <!-- Card 1 -->
+    <div class="shimmer-card">
+        <div class="shimmer shimmer-img"></div>
+        <div class="shimmer shimmer-title"></div>
+        <div class="shimmer shimmer-text"></div>
+        <div class="shimmer shimmer-text short"></div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="shimmer-card">
+        <div class="shimmer shimmer-img"></div>
+        <div class="shimmer shimmer-title"></div>
+        <div class="shimmer shimmer-text"></div>
+        <div class="shimmer shimmer-text short"></div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="shimmer-card">
+        <div class="shimmer shimmer-img"></div>
+        <div class="shimmer shimmer-title"></div>
+        <div class="shimmer shimmer-text"></div>
+        <div class="shimmer shimmer-text short"></div>
+    </div>
+
+</div>
+
+</body>
+</html>

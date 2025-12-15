@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Project 7 - Text Typing Animation</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* HERO SECTION */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+}
+
+.hero {
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.typing {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* BLINKING CURSOR */
+.cursor {
+    display: inline-block;
+    width: 3px;
+    height: 30px;
+    background-color: white;
+    margin-left: 5px;
+    animation: blink 0.7s infinite;
+}
+
+/* CURSOR ANIMATION */
+@keyframes blink {
+    0%, 50%, 100% {
+        opacity: 1;
+    }
+    25%, 75% {
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>Welcome to My Website</h1>
+    <div class="typing">
+        <span id="text"></span><span class="cursor"></span>
+    </div>
+</div>
+
+<script>
+const text = "I build modern web experiences.";
+let index = 0;
+const speed = 100; // typing speed (ms)
+const target = document.getElementById("text");
+
+function typeEffect() {
+    if (index < text.length) {
+        target.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, speed);
+    }
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>

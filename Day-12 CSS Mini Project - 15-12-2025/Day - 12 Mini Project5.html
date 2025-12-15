@@ -1,0 +1,109 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Project 5 - Flip Card Animation</title>
+
+<style>
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* PAGE BACKGROUND */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+/* CARD LAYOUT */
+.card-container {
+    display: flex;
+    gap: 30px;
+}
+
+/* FLIP CARD */
+.flip-card {
+    width: 220px;
+    height: 260px;
+    perspective: 1000px; /* 3D depth */
+}
+
+/* INNER CARD */
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s ease;
+    transform-style: preserve-3d;
+}
+
+/* FLIP EFFECT */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* CARD FACES */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    color: white;
+}
+
+/* FRONT SIDE */
+.flip-card-front {
+    background-color: #ff9800;
+}
+
+/* BACK SIDE */
+.flip-card-back {
+    background-color: #4caf50;
+    transform: rotateY(180deg);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card-container">
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">HTML</div>
+            <div class="flip-card-back">Markup Language</div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">CSS</div>
+            <div class="flip-card-back">Styling Language</div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">JavaScript</div>
+            <div class="flip-card-back">Programming Language</div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
